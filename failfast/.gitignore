@@ -1,0 +1,5 @@
+/logs
+*.pyc
+outputs/
+slurm_logs/
+figures/
