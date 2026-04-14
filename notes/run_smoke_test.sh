@@ -1,0 +1,14 @@
+python failfast.py \
+  --dataset_name math \
+  --output_dir ../outputs/smoke_test \
+  --target_model_name Qwen/Qwen2.5-7B-Instruct \
+  --dllm_dir ../Fast_dLLM_v2_1.5B \
+  --num_questions 1 \
+  --max_new_tokens 128 \
+  --spec_len 10 \
+  --drafter_thresholds 0.05 \
+  --sweep_lowconf_threshold 0.4 \
+  --sweep_max_spec_len 60 \
+  --sweep_incr_len 10 \
+  --log_level INFO \
+  --overwrite
