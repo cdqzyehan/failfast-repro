@@ -2,7 +2,7 @@ outputs/
 logs/
 *.pt
 *.bin
-*.safetensors
+# *.safetensors
 __pycache__/
 *.pyc
 .env

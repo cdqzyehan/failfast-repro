@@ -14,12 +14,11 @@ mkdir -p "$OUTPUT_DIR/logs"
 TARGET_MODEL="Qwen/Qwen2.5-7B-Instruct"
 TARGET_CLEAN="${TARGET_MODEL#Qwen/}"
 LOWCONF=0.5
-# DATASETS=(math aime gsm8k gpqa humaneval)
-DATASETS=(math)
+DATASETS=(gsm8k math humaneval)
 
 for DATASET_NAME in "${DATASETS[@]}"; do
 #   NUM_QUESTIONS="$($PYTHON_BIN scripts_local/get_dataset_len.py "$DATASET_NAME")"
-  NUM_QUESTIONS=10
+  NUM_QUESTIONS=5
   LOGFILE="${OUTPUT_DIR}/logs/failfast_${TARGET_CLEAN}_${DATASET_NAME}.ansi"
 
   echo "=== FailFast | target=${TARGET_MODEL} | dataset=${DATASET_NAME} | N=${NUM_QUESTIONS} | tau=${LOWCONF} ===" | tee "$LOGFILE"

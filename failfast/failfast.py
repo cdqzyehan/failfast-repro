@@ -665,6 +665,16 @@ for problem_id in tqdm(range(args.num_questions), desc="Problems", position=0):
                     "bonus_token": bonus_token,
                 }
                 pickled_data["stats_each_round"].append(info_this_round)
+                logging.info(
+                    f"{Colors.CYAN}[Problem {problem_id}, {drafter_name}] "
+                    f"Round {num_speculation_rounds}: "
+                    f"prefix_len={prefix_len}, "
+                    f"accepted={accepted_len}/{spec_len} "
+                    f"({accepted_len / spec_len * 100:.1f}%), "
+                    f"num_forward_passes={num_forward_passes}, "
+                    f"bonus_token={'yes' if bonus_token is not None else 'no'}"
+                    f"{Colors.RESET}"
+                )
                 
                 num_speculation_rounds += 1
                 
@@ -723,14 +733,16 @@ for problem_id in tqdm(range(args.num_questions), desc="Problems", position=0):
         pickled_data["acceptance_rate"] = acceptance_rate
         pickled_data["total_output_tokens"] = total_output_tokens  # not necessarily equal to num_target_tokens
         
-        if (args.overwrite and not args.read_pickle) or (not os.path.exists(os.path.join(output_dir_pickles, f"{args.max_new_tokens}.pickle"))):
-            with open(os.path.join(output_dir_pickles, f"{args.max_new_tokens}.pickle"), "wb") as f:
+        pickle_path = os.path.join(output_dir_pickles, f"{args.max_new_tokens}.pickle")
+        txt_path = os.path.join(output_dir_pickles, f"{args.max_new_tokens}.txt")
+        if (args.overwrite and not args.read_pickle) or (not os.path.exists(pickle_path)):
+            with open(pickle_path, "wb") as f:
                 pickle.dump(pickled_data, f)
-                logging.info(f"Saved pickled data to {os.path.join(output_dir_pickles, f"{args.max_new_tokens}.pickle")}")
-            with open(os.path.join(output_dir_pickles, f"{args.max_new_tokens}.txt"), "w") as f:
+                logging.info(f"Saved pickled data to {pickle_path}")
+            with open(txt_path, "w") as f:
                 pp = pprint.PrettyPrinter(width=1000, stream=f)  # large enough to fit list
                 pp.pprint(pickled_data)
         else:
-            logging.info(f"Skipping save for pickled data to {os.path.join(output_dir_pickles, f"{args.max_new_tokens}.pickle")}")
+            logging.info(f"Skipping save for pickled data to {pickle_path}")
 
 # %%
